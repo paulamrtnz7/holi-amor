@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Amor para Mi Pareja</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6e6;
+            color: #333;
+            padding: 50px;
+        }
+        #login {
+            display: block;
+        }
+        #app {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        button:hover {
+            background-color: #cc0000;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 24px;
+            font-style: italic;
+            color: #ff1a75;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="login">
+        <h1>Acceso Privado 🤍</h1>
+        <p>Ingresa tus credenciales para entrar.</p>
+        <input type="text" id="username" placeholder="Usuario">
+        <br>
+        <input type="password" id="password" placeholder="Contraseña">
+        <br>
+        <button onclick="login()">Entrar</button>
+        <p id="error" style="color: red; display: none;">Usuario o contraseña incorrectos.</p>
+    </div>
+
+    <div id="app">
+        <h1>¡Hola, Amor! 🤍</h1>
+        <p>Haz clic para recibir un mensaje especial.</p>
+        <button onclick="showMessage()">Enviar Amor</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Credenciales fijas
+        const validUsername = "amor";
+        const validPassword = "loveyou";
+
+        // Lista de 100 mensajes tiernos con corazón blanco
+        const messages = [
+            "Hoy es un buen día para sonreír 🤍",
+            "Eres mi persona favorita 🤍",
+            "Te mando un abrazo virtual 🤍",
+            "Gracias por existir 🤍",
+            "Solo pasaba a recordarte que t'estimo 🤍",
+            "Tu sonrisa alegra mi día 🤍",
+            "Estoy pensando en ti 🤍",
+            "Eres increíble tal y como eres 🤍",
+            "Espero que hoy tengas un día maravilloso 🤍",
+            "Contigo todo es más divertido 🤍",
+            "No olvides que eres única 🤍",
+            "Me encanta cómo eres 🤍",
+            "Gracias por hacerme sonreír 🤍",
+            "Hoy te toca un aplauso virtual 🤍",
+            "Eres mi debilidad 🤍",
+            "Todo es mejor contigo de la mano 🤍",
+            "No hay nadie como tú 🤍",
+            "Tu risa es contagiosa 🤍",
+            "Me haces feliz 🤍",
+            "Eres un pedacito de sol 🤍",
+            "Hoy solo quiero que seas feliz 🤍",
+            "T'estimo infinit 🤍",
+            "Tu ternura me tiene in love 🤍",
+            "Ets fantàstica 🤍",
+            "Gracias por ser tú 🤍",
+            "Me encanta que estemos juntas 🤍",
+            "Hoy es un buen día para mimarte 🤍",
+            "Siempre pienso en ti 🤍",
+            "Eres mi lugar seguro 🤍",
+            "Tu alegría me inspira 🤍",
+            "Hoy te toca sonreír sin motivo 🤍",
+            "Me haces mejor persona 🤍",
+            "Eres mágica 🤍",
+            "Gracias por todos los pequeños detalles 🤍",
+            "Tu cariño me calma 🤍",
+            "Eres mi suerte favorita 🤍",
+            "Hoy solo quiero decir: t’estimo amb bogeria 🤍",
+            "Contigo todo es más bonito 🤍",
+            "Me encanta que seas tú 🤍",
+            "No olvides lo especial que eres 🤍",
+            "Tu voz me tranquiliza 🤍",
+            "Eres mi paz 🤍",
+            "Hoy te toca mimarte un poquito 🤍",
+            "Gracias por todos los momentos juntas 🤍",
+            "Eres adorable 🤍",
+            "Tu sonrisa ilumina todo 🤍",
+            "Me haces sentir afortunada 🤍",
+            "Eres única en el mundo 🤍",
+            "Hoy es un buen día para quererte 🤍",
+            "Eres mi pensamiento bonito del día 🤍",
+            "Me encanta pasar tiempo contigo 🤍",
+            "Eres mi alegría diaria 🤍",
+            "Hoy te envío un beso virtual 🤍",
+            "Eres preciosa por dentro y por fuera 🤍",
+            "Me haces sonreír siempre 🤍",
+            "Tu ternura no tiene límites 🤍",
+            "Eres mi loteria de la vida 🤍",
+            "Gracias por estar a mi lado 🤍",
+            "Me encanta tu forma de ser 🤍",
+            "Hoy solo quiero abrazarte en la distancia 🤍",
+            "Eres mi razón para sonreír 🤍",
+            "Cada día contigo es un regalo 🤍",
+            "Eres increíble 🤍",
+            "Hoy es un día perfecto para quererte 🤍",
+            "Me haces sentir especial 🤍",
+            "Eres mi persona favorita en el mundo 🤍",
+            "Tu risa alegra mi corazón 🤍",
+            "Gracias por tu cariño 🤍",
+            "Eres un pedacito de cielo 🤍",
+            "Hoy te toca ser feliz 🤍",
+            "Me encanta tu energía 🤍",
+            "Eres preciosa 🤍",
+            "Contigo todo es mejor 🤍",
+            "Tu amor me da calma 🤍",
+            "Eres única y maravillosa 🤍",
+            "Hoy te mando muchos besitos virtuales 🤍",
+            "Me haces sentir en casa 🤍",
+            "Eres luz incluso en mis días grises 🤍",
+            "Gracias por tu ternura 🤍",
+            "Tu sonrisa es mi favorita 🤍",
+            "Eres todo lo que necesito 🤍",
+            "Hoy solo quiero pensar en ti 🤍",
+            "Me encanta tu risa 🤍",
+            "Eres mi refugio 🤍",
+            "Tu forma de mirar me derrite 🤍",
+            "Eres mi alegría constante 🤍",
+            "Hoy te toca sonreír sin parar 🤍",
+            "Me haces muy feliz 🤍",
+            "Eres un tesoro 🤍",
+            "Gracias por todos tus detalles 🤍",
+            "Eres mi sol 🤍",
+            "Hoy solo quiero abrazarte 🤍",
+            "Me encantas más cada día 🤍",
+            "Eres perfecta para mí 🤍",
+            "Gracias por ser mi calma 🤍",
+            "Eres mi favorita 🤍",
+            "Tu risa me hace feliz 🤍",
+            "Hoy te toca mimarte 🤍",
+            "Eres lo mejor que me ha pasado 🤍",
+            "Tu amor me hace invencible 🤍",
+            "Eres mi hogar 🤍",
+            "Me encanta compartir la vida contigo 🤍",
+            "Eres el motivo de mis sonrisas 🤍",
+            "Gracias por hacer que todo valga la pena 🤍"
+        ];
+
+        // Función de login
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === validUsername && password === validPassword) {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // Mostrar mensaje aleatorio
+        function showMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.opacity = 0;
+            setTimeout(() => {
+                messageDiv.textContent = messages[randomIndex];
+                messageDiv.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+</body>
+</html>
